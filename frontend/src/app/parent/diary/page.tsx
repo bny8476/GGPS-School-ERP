@@ -157,21 +157,6 @@ export default function DailyDiaryPage() {
 
   const activeChild = selectedChild || children[0] || null;
 
-  if (isLoadingChildren) {
-    return (
-      <div className="w-full min-h-[400px] flex items-center justify-center p-8">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 border-3 border-[#0050CB] border-t-transparent rounded-full animate-spin" />
-          <p className="text-xs font-bold text-slate-500">Loading daily diary entries...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!activeChild) {
-    return <ParentEmptyChildState />;
-  }
-
   const filteredEntries = useMemo(() => {
     return DIARY_ENTRIES.filter((entry) => {
       // 1. Time Filter
@@ -191,6 +176,21 @@ export default function DailyDiaryPage() {
       return true;
     });
   }, [activeFilter, searchQuery]);
+
+  if (isLoadingChildren) {
+    return (
+      <div className="w-full min-h-[400px] flex items-center justify-center p-8">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-10 h-10 border-3 border-[#0050CB] border-t-transparent rounded-full animate-spin" />
+          <p className="text-xs font-bold text-slate-500">Loading daily diary entries...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!activeChild) {
+    return <ParentEmptyChildState />;
+  }
 
   const handleAcknowledge = (id: string, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
